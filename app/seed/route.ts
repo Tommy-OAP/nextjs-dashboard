@@ -103,12 +103,13 @@ async function seedRevenue() {
 
 export async function GET() {
   try {
-    const result = await sql.begin((sql) => [
-      seedUsers(),
-      seedCustomers(),
-      seedInvoices(),
-      seedRevenue(),
-    ]);
+    // Create the extension once, then seed tables one at a time.
+    // Running them in parallel races on CREATE EXTENSION and fails with 23505.
+    await sql`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`;
+    await seedUsers();
+    await seedCustomers();
+    await seedInvoices();
+    await seedRevenue();
 
     return Response.json({ message: 'Database seeded successfully' });
   } catch (error) {

@@ -16,3 +16,56 @@ input[type='number']::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
+
+/* ---------- Theme colours (light is the default) ---------- */
+:root {
+  color-scheme: light;
+  --color-white: 255 255 255;
+  --color-gray-50: 249 250 251;
+  --color-gray-100: 243 244 246;
+  --color-gray-200: 229 231 235;
+  --color-gray-300: 209 213 219;
+  --color-gray-400: 156 163 175;
+  --color-gray-500: 107 114 128;
+  --color-gray-600: 75 85 99;
+  --color-gray-700: 55 65 81;
+  --color-gray-800: 31 41 55;
+  --color-gray-900: 17 24 39;
+  --color-sky-100: 224 242 254;
+  --color-red-50: 254 242 242;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-white: 24 27 34;
+  --color-gray-50: 15 17 21;
+  --color-gray-100: 37 41 50;
+  --color-gray-200: 51 56 67;
+  --color-gray-300: 71 78 92;
+  --color-gray-400: 115 123 138;
+  --color-gray-500: 150 158 172;
+  --color-gray-600: 185 191 202;
+  --color-gray-700: 209 213 220;
+  --color-gray-800: 229 231 235;
+  --color-gray-900: 243 244 246;
+  --color-sky-100: 23 44 74;
+  --color-red-50: 60 22 24;
+}
+
+body {
+  background-color: rgb(var(--color-white));
+  color: rgb(var(--color-gray-900));
+}
+
+/* Text on coloured backgrounds (buttons, badges, the login banner) stays white. */
+.dark .text-white {
+  color: rgb(255 255 255);
+}
+
+/* The forms plugin hard-codes white inputs; follow the theme instead. */
+.dark input:not([type='radio']):not([type='checkbox']),
+.dark select,
+.dark textarea {
+  background-color: rgb(var(--color-white));
+  color: rgb(var(--color-gray-900));
+}
